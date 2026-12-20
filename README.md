@@ -1,5 +1,13 @@
 # Aéro Studio · OpenFOAM 14
 
+![Aéro Studio — Soufflerie numérique / Virtual wind tunnel](docs/studio.png)
+
+**FR** · Importe une pièce STL et explore les efforts aérodynamiques selon son orientation. Les calculs et les fichiers restent sur ton ordinateur.
+
+**EN** · Import an STL and explore aerodynamic forces at different angles. Files and simulations stay on your computer.
+
+[**↓ ZIP**](https://github.com/Luka29n/Aero-Studio/archive/refs/heads/main.zip)  ·  [**Exemple / Example**](#demo)  ·  [**Docker**](https://www.docker.com/products/docker-desktop/)
+
 [Français](#français) · [English](#english)
 
 ## Français
@@ -30,6 +38,26 @@ Le premier lancement nécessite Internet et plusieurs Go disponibles pour Ubuntu
 
 **Réinitialiser** vide la scène sans supprimer les séries. **Historique** recharge un calcul local. Une série en cours peut se rouvrir au démarrage. Les données restent dans le volume Docker simulations, hors de l’archive. Chaque angle utilise de l’espace disque.
 
+<a id="demo"></a>
+
+### Exemple sur le cube · Cube example
+
+![Coupe centrale XZ du champ de vitesse autour du cube / XZ velocity slice around the cube](docs/velocity.png)
+
+**FR** · À 0°, le vent arrive de la gauche à 25 m/s. Le carré blanc représente le cube de 100 mm. Le bleu foncé à droite montre le sillage où l’air ralentit.
+
+**EN** · At 0°, air flows from left to right at 25 m/s. The white square is the 100 mm cube. The dark blue wake shows slower air downstream.
+
+![Cx, Cy et Cz en fonction de la rotation autour de Z / Force coefficients versus wind angle](docs/sweep.png)
+
+**FR** · Pour reproduire ces courbes, charge le cube et sélectionne **Balayage → Vent autour de Z**. Utilise 0° à 90° par pas de **15°**, 25 m/s, 1,2 kg/m³, repère vent et trois surfaces de 0,01 m². Les points sont issus de sept calculs OpenFOAM 14. Chaque graphique a sa propre échelle. Les variations de Cz restent faibles par rapport à celles de Cx.
+
+**EN** · To reproduce the plots, load the cube and select **Sweep → Wind around Z**. Use 0° to 90° in **15°** steps, 25 m/s, 1.2 kg/m³, wind axes and 0.01 m² for each reference area. Each chart uses its own scale. Cz varies much less than Cx.
+
+> **FR** · Illustrations issues des données de calcul, maillage niveau 3 et 100 itérations par angle. La convergence n’est pas établie. Ces exemples servent à découvrir le logiciel.
+>
+> **EN** · Visualizations of solver data at mesh level 3 and 100 iterations per angle. Convergence is unconfirmed. These examples demonstrate the software.
+
 ### Fiabilité et dépannage
 
 - Si le calcul est bloqué, vérifie les unités, les surfaces positives, la fermeture du maillage STL et les paramètres de la plage (361 angles maximum).
@@ -48,6 +76,8 @@ Install and start [Docker Desktop](https://www.docker.com/products/docker-deskto
 - **Terminal** — run `docker compose up -d --build --wait` and open [Aéro Studio](http://127.0.0.1:8766/). Stop with `docker compose down`.
 
 The first build needs internet and several GB of disk space. Choose **EN**, then **Try a 100 mm cube** and **Run simulation**. The browser generates the sample locally. This 100-iteration check may show a convergence warning.
+
+[View velocity and coefficient plots](#demo)
 
 ### Run a case
 
