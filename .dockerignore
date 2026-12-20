@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!index.html
+!service.py
+!solver.py
+!model.py

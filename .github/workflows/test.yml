@@ -1,0 +1,14 @@
+name: OpenFOAM smoke test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait -d
+      - run: node smoke.cjs
+      - if: always()
+        run: docker compose logs

@@ -1,0 +1,314 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aéro / Studio · OpenFOAM 14</title>
+<style>
+*{box-sizing:border-box}body{--a:#79edce;--b:#293544;--mut:#9dabbc;--p:#141d29;background:#0b111a;color:#ecf2fa;font:14px/1.45 'Segoe UI',sans-serif;margin:auto;max-width:1840px;padding:0 3vw 36px;color-scheme:dark;font-variant-numeric:tabular-nums}header,.row,.tabs,nav,.legend,label,footer{display:flex;align-items:center;gap:10px}header,.row,label,footer{justify-content:space-between}header{height:79px;border-bottom:1px solid var(--b);margin-bottom:24px}strong{font-size:25px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}strong svg{width:37px}small,p,summary,.quiet{color:var(--mut);font-size:13px}p{margin:8px 0}button,input,select,.btn{font:inherit;color:inherit;background:#1a2635;border:1px solid #344256;border-radius:8px;padding:8px 12px;max-width:100%;min-width:0}button,select,.btn,summary{cursor:pointer}button:hover,.btn:hover,select:hover{border-color:var(--a);color:var(--a)}input:focus,select:focus{outline:1px solid var(--a)}button:disabled{opacity:.42;cursor:default}input[type=number]{width:102px;text-align:right;padding:6px}input[type=range]{margin:0;padding:0;accent-color:var(--a);height:5px;width:100%;cursor:pointer}input[type=checkbox]{accent-color:var(--a)}.tabs{padding:4px;background:#0b131e;gap:2px;border-radius:10px;border:1px solid var(--b)}.tabs button,nav button{background:none;border:0;color:#a6b6ca;font-weight:500;flex:1;white-space:nowrap;padding:7px 12px}.tabs .on,nav .on{background:#263647;color:#fff}nav{margin-right:auto;margin-left:4vw}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px}main>*{min-width:0}article,aside,.scene,dialog{background:var(--p);border:1px solid var(--b);border-radius:16px;overflow:hidden}article,aside,dialog{padding:19px}aside{align-self:start}h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.4px}h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}hr{border:0;border-bottom:1px solid var(--b);margin:18px 0}.scene{position:relative;background:radial-gradient(ellipse at 48% 46%,#223b50,#101b29 76%);height:clamp(375px,47vh,620px);margin:15px 0}.scene canvas{width:100%;height:100%;touch-action:none;cursor:grab}.hud{position:absolute;inset:15px 17px auto;pointer-events:none;align-items:start}.hud>*{pointer-events:auto}.bottom{top:auto;bottom:15px;align-items:end}.chip,.mono,.eyebrow{font:12px Consolas,monospace;letter-spacing:.5px;color:#b1bfce}.chip{background:#0d1924cc;padding:8px 11px;border-radius:8px}.eyebrow{color:var(--a);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}.live:before{content:'';display:inline-block;background:var(--a);box-shadow:0 0 10px #79edce60;width:7px;height:7px;border-radius:100%;margin-right:8px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}.cards article{padding:15px 18px}.cards b{font-size:clamp(23px,2.1vw,36px);letter-spacing:-1px;font-weight:600}.cards h3{font-size:14px}.cards .row{align-items:baseline;flex-wrap:wrap;gap:4px}.cards small{white-space:nowrap}aside .tabs{margin:15px 0}label{margin-top:11px;font-size:13px;color:#d4deeb}label select{max-width:65%;padding:7px 8px}summary{font-size:14px;color:#e3eaf4;padding:9px 0;font-weight:500}details{border-top:1px solid var(--b);margin-top:14px;padding-top:4px}details[open]{padding-bottom:7px}fieldset{border:none;padding:0;margin:0;min-width:0}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trio label{display:grid;gap:5px}.trio input[type=number]{width:100%}.primary{background:var(--a);color:#08251f;font-weight:650;width:100%;padding:13px;border:0;margin-top:16px}.primary:hover{color:#08251f;background:#adffe9}.cancel{background:#ffbb98}.chart svg{width:100%;display:block}.chart{flex:1;min-width:min(100%,285px)}#charts,.legend{display:flex;flex-wrap:wrap;gap:12px}.chart h3{margin:10px 0}.legend label{margin:0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:10px 12px;border-bottom:1px solid var(--b)}th{position:sticky;top:0;background:#1a2532;font-size:12px;font-weight:500;color:#afbfce}td:first-child,th:first-child{text-align:left}tbody tr{cursor:pointer}tr:hover,.selected{background:#243345}.selected td:first-child,.ok{color:var(--a)}.check,#notice{color:#ffbf87}#notice:empty{display:none}#notice{padding:10px 0}#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hist{width:min(235px,50vw)}a{color:var(--a)}.btn{text-decoration:none}.stretch{flex:1;min-width:0}.wrap{flex-wrap:wrap}progress{width:100%;height:6px;accent-color:var(--a)}dialog{max-width:min(540px,95vw);max-height:90vh;overflow:auto}dialog::backdrop{background:#050a12b8}#report{margin-top:18px}.hidden,[hidden]{display:none!important}.subtle{background:none;border-color:transparent;padding:4px;color:var(--mut)}#busy{margin:8px 0}#unit{padding:7px}.scroll{overflow:auto;max-height:420px}.drop{outline:2px dashed var(--a)}footer{margin-top:24px;flex-wrap:wrap}.wide main{display:block}.wide aside,.wide .scene,.wide #importer{display:none}.wide #report{display:block}.wide .chart{min-width:310px}
+@media(max-width:1090px){main{grid-template-columns:minmax(0,1fr) 314px;gap:12px}body{padding:0 15px 22px}.cards article{padding:12px}header .live{display:none}nav{margin-left:0}aside{padding:14px}}
+@media(max-width:850px){main{display:flex;flex-direction:column}main>*{width:100%}header{flex-wrap:wrap;height:auto;padding:15px 0;margin-bottom:15px}nav{order:4;width:100%}#panel{display:contents}#report{order:4}#graphs{order:3}#viewer{order:1}aside{order:2}.scene{height:380px}.cards{gap:6px;margin-bottom:0}.cards article{padding:9px}.cards h3{font-size:12px}.hud{inset:10px 10px auto}.bottom{top:auto;bottom:10px}.hud button{padding:6px 9px}.hud .chip{font-size:10px}.wide .chart{min-width:100%}h1{font-size:19px}.mobhide{display:none}}
+#empty{position:absolute;inset:23% 8%;border:1px dashed #568b85;color:var(--a);background:#79edce08;font-size:15px;white-space:normal;padding:14px;height:auto}#empty:hover{background:#79edce15}#empty[hidden]{display:none}</style>
+<header><strong><svg viewBox="0 0 44 36" fill="#79edce"><path d="M1 30 23 3h8L9 30zm13 0 18-22 4 7-12 15zm14 0 10-12 6 12z"/></svg>Aéro</strong>
+<nav><button class="on" id="studio" data-t="Soufflerie|Wind tunnel"></button><button id="results" data-t="Résultats|Results"></button></nav>
+<span class="live mono">OpenFOAM 14</span><div class="tabs"><button id="fr">FR</button><button id="en">EN</button></div><button id="help">?</button></header>
+<main><div id="panel"><div id="viewer">
+<div class="row"><div class="stretch"><h1 id="title"></h1><small id="meta"></small></div><div class="row" id="importer"><select id="unit" aria-label="STL"><option value=".001">mm</option><option value=".01">cm</option><option value="1">m</option><option value=".0254">in</option></select><button id="pick" data-t="↑  Importer STL|↑  Import STL"></button><input id="file" type=file accept=".stl" hidden></div></div>
+<div style="text-align:center;margin:10px"><button type="button" id="demo" data-t="Essayer avec un cube de 100 mm|Try a 100 mm cube"></button></div><div class="scene" id="scene"><canvas id="canvas"></canvas><button id="empty" type="button" data-t="＋  Glisse ton STL ici ou clique pour l’importer|＋  Drop your STL here or click to import"></button><div class="hud row"><div class="tabs"><button id="solid" data-t="Modèle 3D|3D model"></button><button id="cut" data-t="Vitesse|Velocity"></button></div><button id="home" data-t="↺  Vue|↺  View"></button></div><div class="hud row bottom"><div></div><span class="chip" id="windInfo"></span></div></div>
+<div class="row"><small id="pointTitle"></small><input type="range" id="point" class="stretch" aria-label="Angle" min="0" max="9" value="0"><b id="angle"></b></div>
+<div class="cards" id="cards"></div></div>
+<article id="graphs"><div class="row wrap"><h2 data-t="Courbes aérodynamiques|Aerodynamic curves"></h2><div class="legend"><label><input id="cx" type="checkbox" checked>Cx</label><label><input id="cy" type="checkbox">Cy</label><label><input id="cz" type="checkbox" checked>Cz</label></div></div><div id="charts"></div><small id="legend"></small></article>
+<article id="report"><div class="row wrap"><h2 data-t="Données de la série|Run data"></h2><button id="csv">↓ CSV</button></div><p id="summary"></p><div class="scroll"><table><thead id="thead"></thead><tbody id="rows"></tbody></table></div><p id="details"></p><small id="path"></small></article>
+</div>
+<aside><div class="row"><h2 data-t="Configuration|Setup"></h2><button class="subtle" id="reset" data-t="Réinitialiser|Reset"></button></div>
+<label><span data-t="Historique|History"></span><select id="hist"></select></label>
+<div id="busy"></div><div id="notice" role="status"></div>
+<form id="settings"><fieldset id="fields">
+<div class="tabs"><button type="button" id="one" data-t="Angle fixe|Single angle"></button><button type="button" id="many" data-t="Balayage|Sweep"></button></div>
+<label><span data-t="Rotation|Rotation"></span><select id="axis"></select></label><div id="range" class="trio"></div><p id="count"></p>
+<hr><h3 data-t="Écoulement|Flow"></h3><div id="flow"></div>
+<details open><summary data-t="Orientation de la pièce|Model orientation"></summary><div id="body"></div></details>
+<details><summary data-t="Direction du vent|Wind direction"></summary><div id="wind"></div><small id="vector"></small></details>
+<details><summary data-t="Forces et surfaces|Forces & areas"></summary><div id="areas"></div><p data-t="Surfaces fixes en m² pour chaque coefficient. Vérifie les valeurs après import.|Fixed reference areas in m² per coefficient. Check these values after import."></p><button id="project" type="button" data-t="Estimer par projection|Estimate projected areas"></button></details>
+<details><summary data-t="Solveur et turbulence|Solver & turbulence"></summary><div id="solver"></div></details>
+</fieldset><button id="go" class="primary"></button><p id="physics"></p></form></aside></main>
+<footer><span class="mono">AÉRO / 14　·　k-ω SST</span><small data-t="Calcul local · Les fichiers restent sur ce PC|Local processing · Files stay on this PC"></small></footer>
+<dialog id="guide"><div class="row"><h2 data-t="Guide de simulation|Simulation guide"></h2><button onclick="this.closest('dialog').close()">×</button></div><div id="manual"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),key='KEYHERE',rad=Math.PI/180,cnv=$('canvas'),g=cnv.getContext('2d'),colors=['#ffbe80','#9facff','#79edce']
+let lang=localStorage.aeroLang||'fr',data,base,cfg,verts,extent,radius,bytes,single=false,dirty=false,idx=0,spin=.65,tip=.49,zoom=1,field=null,cut=false,busy='',notice='',frame,serial=0
+const t=s=>s.split('|')[lang==='fr'?0:1]||s.split('|')[0],fmt=(x,n=4)=>x==null?'—':Number(x).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumSignificantDigits:n})
+const labels={tilt:'Inclinaison −Y|Tilt −Y',roll:'Roulis X|Roll X',pitch:'Tangage Y|Pitch Y',yaw:'Lacet Z|Yaw Z',offset:'Correction Y|Y offset',az:'Azimut|Azimuth',el:'Élévation|Elevation',wx:'Vent autour de X|Wind around X',wy:'Vent autour de Y|Wind around Y',wz:'Vent autour de Z|Wind around Z',start:'Début|Start',end:'Fin|End',delta:'Pas|Step',speed:'Vitesse|Speed',rho:'Masse volumique|Density',mu:'Viscosité|Viscosity',ti:'Turbulence',length:'Longueur turbulente|Turbulence length',steps:'Itérations|Iterations',sx:'Sx',sy:'Sy',sz:'Sz'}
+const states={ok:'Convergé¹|Converged¹',check:'À confirmer|Review',mesh:'Maillage|Meshing',solve:'Calcul|Solving',wait:'En attente|Queued',cancel:'Arrêté|Stopped',error:'Échec|Failed',interrupted:'Interrompu|Interrupted'}
+const axes=['tilt','roll','pitch','yaw','az','el','wx','wy','wz']
+function input(id,parent,min=-180,max=180,unit='°'){
+ $(parent).insertAdjacentHTML('beforeend','<label><span data-t="'+labels[id].split('|').map(v=>v+' '+unit).join('|')+'"></span><input id="'+id+'" type="number" step="'+(id==='steps'?1:'any')+'" min="'+min+'" max="'+max+'" required></label>')
+}
+for(let id of ['start','end','delta'])input(id,'range',id==='delta'?.01:-180,id==='delta'?360:180)
+input('speed','flow',.1,100,'m/s');input('rho','flow',.1,20,'kg/m³')
+for(let id of [...axes,'offset'])input(id,['az','el','wx','wy','wz'].includes(id)?'wind':'body',id==='el'?-90:-180,id==='el'?90:180)
+function select(id,parent,text,items){
+ $(parent).insertAdjacentHTML('beforeend','<label><span data-t="'+text+'"></span><select id="'+id+'"></select></label>')
+ for(let [v,s] of items){let o=new Option('',v);o.dataset.t=s;$(id).add(o)}
+}
+select('basis','areas','Repère|Frame',[['wind','Vent|Wind'],['world','Fixe|World'],['body','Pièce|Body']])
+for(let i of 'xyz')input('s'+i,'areas',1e-12,1e8,'m²')
+select('level','solver','Maillage|Mesh',[[3,'Rapide|Quick'],[4,'Standard'],[5,'Fin|Fine']])
+input('steps','solver',100,1500,'');input('mu','solver',1,500,'µPa·s');input('ti','solver',.01,30,'%');input('length','solver',.00001,50,'m')
+function translate(){
+ document.documentElement.lang=lang;localStorage.aeroLang=lang
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t))
+ for(let i of ['fr','en'])$(i).classList.toggle('on',i===lang)
+ $('axis').replaceChildren(...axes.map(i=>new Option(t(labels[i]),i)))
+ $('manual').innerHTML=t('<p>Glisse le STL sur la vue 3D ou importe un fichier fermé, binaire ou ASCII, jusqu’à 200 000 triangles. Choisis son unité avant de vérifier les surfaces. Tourne le modèle avec la souris et zoome à la molette.</p><p>Le vent se déplace vers +X à zéro. L’azimut tourne vers +Y et l’élévation vers +Z. Les rotations X, Y, Z s’appliquent ensuite dans cet ordre. Une rotation autour d’un axe parallèle au vent ne change rien. Le tangage effectif vaut tangage moins inclinaison.</p><p>Dans le repère du vent, Cx mesure la traînée, Cy la force latérale et Cz la portance. Dans les autres repères les forces sont projetées sur les axes choisis. Cᵢ = Fᵢ / (½ ρ V² Sᵢ). Les surfaces automatiques utilisent les silhouettes du premier angle sur une grille de 1 024 pixels. Vérifie-les avant le calcul.</p><p>Les flèches 3D indiquent le vent entrant. La coupe centrale XZ dans le repère du vent montre la vitesse finale OpenFOAM. RANS stationnaire, parois distantes glissantes, sans couches prismatiques. Contrôle le raffinement du maillage et la convergence avant de conclure.</p>|<p>Drop a closed ASCII or binary STL onto the 3D view, up to 200,000 triangles. Set its unit before checking reference areas. Drag to orbit and scroll to zoom.</p><p>Wind travels towards +X by default. Azimuth rotates towards +Y and elevation towards +Z, followed by X, Y and Z rotations. Rotation around an axis parallel to the wind has no effect. Effective pitch equals pitch minus tilt.</p><p>In wind axes, Cx is drag, Cy side force and Cz lift. Other frames project forces onto the selected axes. Cᵢ = Fᵢ / (½ ρ V² Sᵢ). Automatic areas use first-angle silhouettes on a 1,024 pixel grid. Check them before running.</p><p>3D arrows indicate inlet flow. The central wind-frame XZ slice shows final OpenFOAM velocity. Steady RANS, slip far boundaries, no prism layers. Check grid sensitivity and convergence.</p>')
+ if(cfg){sync();render()}
+}
+
+function parse(buf){
+ const v=new DataView(buf),n=v.byteLength>=84?v.getUint32(80,true):0
+ let a=[]
+ if(n&&84+n*50<=buf.byteLength&&n<=200000){
+  for(let i=0;i<n;i++)for(let j=0;j<9;j++)a.push(v.getFloat32(96+i*50+j*4,true))
+ }else{
+ for(let m of new TextDecoder().decode(buf).matchAll(/\bvertex\s+(\S+)\s+(\S+)\s+(\S+)/gi)){a.push(+m[1],+m[2],+m[3]);if(a.length>1800000)throw Error('geometry')}
+ }
+ if(a.length<36||a.length%9||!a.every(Number.isFinite))throw Error('geometry')
+ let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
+ a.forEach((v,i)=>{let k=i%3;lo[k]=Math.min(lo[k],v);hi[k]=Math.max(hi[k],v)})
+ let mid=lo.map((x,i)=>(x+hi[i])/2),raw=new ArrayBuffer(84+a.length/9*50),out=new DataView(raw)
+ out.setUint32(80,a.length/9,true)
+ let vs=[],r=0
+ for(let i=0;i<a.length;i+=3){let p=mid.map((x,k)=>a[i+k]-x);vs.push(p);r=Math.max(r,Math.hypot(...p));for(let j=0;j<3;j++)out.setFloat32(96+Math.floor(i/9)*50+4*(i%9+j),p[j],true)}
+ if(!r)throw Error('geometry')
+ verts=vs;radius=r;extent=lo.map((x,i)=>hi[i]-x);bytes=raw
+}
+function rot(p,i,d){
+ let v=p.slice(),a=d*rad,j=(i+1)%3,k=(i+2)%3
+ v[j]=p[j]*Math.cos(a)-p[k]*Math.sin(a);v[k]=p[k]*Math.cos(a)+p[j]*Math.sin(a);return v
+}
+const basis=[[1,0,0],[0,1,0],[0,0,1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(m,v)=>m.map(r=>dot(r,v)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>a.map((x,i)=>x-b[i])
+function transforms(angle){
+ let d={...cfg,[cfg.axis]:angle}
+ let part=p=>rot(rot(rot(p,0,d.roll),1,d.pitch-d.tilt),2,d.yaw)
+ let wind=rot(rot(rot(rot(rot([1,0,0],1,-d.el),2,d.az),0,d.wx),1,d.wy),2,d.wz)
+ let a=Math.hypot(...wind.slice(0,2))<1e-9?d.az*rad:Math.atan2(wind[1],wind[0]),side=[-Math.sin(a),Math.cos(a),0]
+ let dirs={wind:[wind,side,cross(wind,side)],world:basis,body:basis.map(part)}[d.basis]
+ let cols=basis.map(p=>part(rot(p,1,d.offset))),M=basis.map((_,i)=>cols.map(c=>c[i]))
+ return {M,dirs,wind}
+}
+function projected(){
+ let {M,dirs}=transforms(cfg.start),pts=verts.map(p=>mul(dirs,mul(M,p)).map(v=>512+510*v/radius)),c=document.createElement('canvas');c.width=c.height=1024
+ let h=c.getContext('2d',{willReadFrequently:true})
+ for(let i=0;i<3;i++){
+ let j=(i+1)%3,k=(i+2)%3;h.clearRect(0,0,1024,1024)
+ for(let m=0;m<pts.length;m+=3){h.beginPath();for(let n=m;n<m+3;n++)h.lineTo(pts[n][j],pts[n][k]);h.closePath();h.fill()}
+ let data=h.getImageData(0,0,1024,1024).data,sum=0;for(let n=3;n<data.length;n+=4)sum+=data[n]
+ cfg['s'+'xyz'[i]]=+(sum/255*(radius*cfg.unit/510)**2).toPrecision(6)
+ }
+}
+function plan(){
+ let a=cfg.start,b=single?a:cfg.end,n=Math.ceil(Math.abs(b-a)/cfg.delta-1e-8)
+ if(!Number.isFinite(n)||n<0||n>360)return []
+ return Array.from({length:n+1},(_,i)=>i===n?b:+(a+i*cfg.delta*Math.sign(b-a)).toFixed(5))
+}
+const angle=()=>dirty?plan()[idx]??cfg.start:data.rows[idx]?.angle??0
+let cache=null
+function draw(){
+ $('demo').parentElement.hidden=!!verts
+ $('empty').hidden=!!verts
+ if(!verts){cnv.width=cnv.width;return}
+ let W=cnv.clientWidth,H=cnv.clientHeight;if(!W)return
+ let D=Math.min(devicePixelRatio,2);cnv.width=W*D;cnv.height=H*D;g.scale(D,D);g.lineWidth=1
+ if(cut){
+  if(!field){g.fillStyle='white';g.fillText(t('Chargement…|Loading…'),W/2-30,H/2);return}
+  let l=Math.min(W/241,(H-92)/141),x0=(W-241*l)/2,y0=(H-141*l)/2
+  for(let i=0;i<field.length;i+=3){
+   let x=i/3%241,y=140-Math.floor(i/723),m=Math.hypot(field[i],field[i+1],field[i+2])/cfg.speed
+   g.fillStyle=Number.isFinite(m)?'hsl('+Math.max(4,238-m*145)+' 72% '+(22+Math.min(35,m*23))+'%)':'#e6edf7'
+   g.fillRect(x0+x*l,y0+y*l,l+.5,l+.5)}
+  g.strokeStyle='#ffffff88'
+  for(let y=5;y<140;y+=9)for(let x=4;x<240;x+=10){
+   let i=3*(y*241+x);if(!Number.isFinite(field[i]))continue
+   let a=x0+x*l,b=y0+(140-y)*l
+   g.beginPath();g.moveTo(a,b);g.lineTo(a+field[i]/cfg.speed*l*6,b-field[i+2]/cfg.speed*l*6);g.stroke()}
+  g.font='11px Consolas';for(let j=0;j<=4;j++){let v=j*.375;g.fillStyle='hsl('+(238-145*v)+' 72% '+(22+23*v)+'%)';g.fillRect(12+j*43,H-36,42,6);g.fillStyle='white';g.fillText(fmt(v*cfg.speed,3),12+j*43,H-14)}return
+ }
+ let {M,dirs,wind}=transforms(angle()),S=Math.min(W*.385,H*.445)*zoom/radius
+ let proj=p=>{let [x,y,z]=rot(rot(p,2,-spin/rad),0,tip/rad);return [x,-z,-y]}
+ let screen=p=>{let [x,y,z]=proj(p);return [W/2+x*S,H*.51+y*S,z*S]}
+ function line(a,b,col,w=1){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ function arrow(a,b,col,w=1){line(a,b,col,w);let ang=Math.atan2(b[1]-a[1],b[0]-a[0]);for(let d of [-.5,.5])line(b,[b[0]-7*Math.cos(ang+d),b[1]-7*Math.sin(ang+d)],col,w)}
+ for(let i=-25;i<=25;i++)for(let j=0;j<2;j++){
+  let ends=[-6,6].map(k=>screen((j?[i/5,k,-.58]:[k,i/5,-.58]).map(v=>v*radius)))
+  line(...ends,i%5?'#90bce810':'#90bce821')}
+ let [ux,uy]=proj(wind)
+ for(let i=-4;i<=4;i++){
+ let a=[W/2-ux*W*.85,H*.51+i*H*.079-uy*W*.85],b=[W/2+ux*W*.85,H*.51+i*H*.079+uy*W*.85]
+ line(a,b,'#7cebd52f')
+ for(let j of [-.45,-.26,.27,.46]){let x=W/2+ux*W*j,y=H*.51+i*H*.079+uy*W*j;arrow([x-ux*31,y-uy*31],[x,y],'#76e8cd90',1.2)}
+ }
+ const pts=verts.map(p=>screen(mul(M,p))),faces=[]
+ for(let i=0;i<pts.length;i+=3){
+ let a=pts[i],b=pts[i+1],c=pts[i+2],n=cross(sub(b,a),sub(c,a)),norm=Math.hypot(...n)||1
+ let light=Math.abs(dot(n,[.32,-.53,.76]))/norm
+ faces.push([a[2]+b[2]+c[2],i,36+light*54])}
+ faces.sort((a,b)=>a[0]-b[0]);g.lineWidth=.6
+ for(let [,i,v] of faces){
+ g.beginPath();for(let k=i;k<i+3;k++)g.lineTo(pts[k][0],pts[k][1]);g.closePath();g.fillStyle=g.strokeStyle='hsl(205 27% '+v+'%)';g.fill();g.stroke()}
+ g.font='bold 12px Consolas';dirs.forEach((p,i)=>{let [x,y]=proj(p);arrow([57,H-52],[57+x*31,H-52+y*31],colors[i],2);g.fillStyle=colors[i];g.fillText('XYZ'[i],53+x*43,H-48+y*43)})
+}
+function refresh(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+cnv.onpointerdown=e=>cnv.setPointerCapture(e.pointerId)
+cnv.onpointermove=e=>{if(!cut&&cnv.hasPointerCapture(e.pointerId)){spin+=e.movementX*.009;tip=Math.max(-1.55,Math.min(1.55,tip+e.movementY*.009));refresh()}}
+cnv.onwheel=e=>{if(!cut){e.preventDefault();zoom=Math.max(.4,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));refresh()}}
+$('home').onclick=()=>{spin=.65;tip=.49;zoom=1;refresh()}
+window.onresize=refresh
+function graph(i){
+ let k='c'+'xyz'[i],c=colors[i],rows=data.rows,points=rows.filter(r=>r[k]!=null),vals=points.map(r=>r[k])
+ if(!points.length)return '<p>'+k.toUpperCase()+' · '+t('Aucune valeur enregistrée|No recorded value')+'</p>'
+ let a=Math.min(...rows.map(r=>r.angle)),b=Math.max(...rows.map(r=>r.angle)),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.12||.1
+ lo-=pad;hi+=pad;if(a===b){a--;b++}
+ let X=x=>65+285*(x-a)/(b-a),Y=y=>151-134*(y-lo)/(hi-lo)
+ let s='<svg viewBox="0 0 380 184" font-size="12" fill="#a9bbce">'
+ for(let n=0;n<5;n++){
+ let y=151-n*33.5,x=65+n*71.25
+ s+='<path d="M65 '+y+'H350 M'+x+' 17V151" stroke="#293749"/><text x="58" y="'+(y+4)+'" text-anchor="end">'+fmt(lo+(hi-lo)*n/4,3)+'</text><text x="'+x+'" y="173" text-anchor="middle">'+fmt(a+(b-a)*n/4)+'°</text>'}
+ let prev=''
+ rows.forEach((r,j)=>{if(r[k]==null){prev='';return}
+ let x=X(r.angle),y=Y(r[k]);if(prev)s+='<path d="M'+prev+' L'+x+' '+y+'" stroke="'+c+'" stroke-width="2.4"/>'
+ prev=x+' '+y;s+='<circle data-index="'+j+'" style="cursor:pointer" cx="'+x+'" cy="'+y+'" r="'+(j===idx&&!dirty?5:3)+'" fill="'+c+'" stroke="'+(j===idx&&!dirty?'white':c)+'"><title>'+fmt(r.angle)+'° · '+fmt(r[k],6)+'</title></circle>'})
+ return '<div class="chart"><h3 style="color:'+c+'">C'+'xyz'[i]+'</h3>'+s+'</svg></div>'
+}
+
+function sync(){
+ for(let [k,v] of Object.entries(cfg))if($(k)&&['SELECT','INPUT'].includes($(k).tagName))$(k).value=v
+ $('unit').value=cfg.unit===1?'1':String(cfg.unit).replace(/^0/,'')
+ $('hist').replaceChildren(new Option(t("Nouvelle simulation|New simulation"),""),...names.map(n=>new Option(n.slice(5,9)+'-'+n.slice(9,11)+'-'+n.slice(11,13)+' · '+n.slice(13,15)+':'+n.slice(15,17),n)))
+ $('hist').value=data.name
+}
+function message(s){notice=s;$('notice').textContent=t(s)}
+function render(){
+ let rr=data.rows,r=dirty?{}:rr[idx]||{},a=angle(),aa=plan(),d=data.config,valid=rr.filter(q=>q.cx!=null),name=t(labels[d.axis])
+ for(let [id,on] of Object.entries({one:single,many:!single,solid:!cut,cut}))$(id).classList.toggle('on',on)
+ $('point').max=Math.max(0,(dirty?aa.length:rr.length)-1);$('point').value=idx
+ $('pointTitle').textContent=(dirty?t('Aperçu|Preview'):t('Résultat|Result'))+' · '+t(labels[cfg.axis])
+ $('angle').textContent=fmt(a)+'°'
+ $('title').textContent=cfg.model||t('Nouvelle simulation|New simulation')
+ $('meta').textContent=!verts?t('Aucun modèle chargé|No model loaded'):extent.map(v=>fmt(v*cfg.unit*1000)).join(' × ')+' mm  ·  '+fmt(verts.length/3,7)+' triangles'
+ $('project').disabled=$('home').disabled=$('point').disabled=!verts
+ $('cut').disabled=r.cx==null
+ $('windInfo').textContent=cut?t('Coupe XZ · m/s|XZ slice · m/s'):t('Vent|Wind')+'  '+fmt(cfg.speed)+' m/s'
+ let wind=transforms(a).wind
+ $('vector').textContent='XYZ → '+wind.map(v=>fmt(+v.toFixed(3))).join(' / ')
+ $('cards').innerHTML=colors.map((c,i)=>{let k='xyz'[i],v=r['c'+k],f=r['f'+k]
+ let text=cfg.basis==='wind'?t(['Traînée|Drag','Latéral|Side force','Portance|Lift'][i]):t('Axe |Axis ')+k.toUpperCase()
+ return '<article><h3 style="color:'+c+'">C'+k+' · '+text+'</h3><div class="row"><b>'+fmt(v)+'</b><small>'+(f==null?(dirty?t('Aperçu|Preview'):t('Indisponible|Unavailable')):fmt(f)+' N')+'</small></div></article>'}).join('')
+ for(let id of [...axes,'end','delta']){$(id).parentNode.hidden=id===cfg.axis||single&&['end','delta'].includes(id);$(id).disabled=$(id).parentNode.hidden}
+ $('start').previousElementSibling.textContent=single?t('Angle °|Angle °'):t('Début °|Start °')
+ $('count').textContent=aa.length?aa.length+' '+t('calcul(s) · bornes incluses|case(s) · endpoints included'):t('Plage invalide · 361 points max.|Invalid range · 361 points max.')
+ if(['wx','wy','wz','az'].includes(cfg.axis)&&!single&&Math.hypot(...sub(transforms(0).wind,transforms(90).wind))<1e-8)$('count').textContent+=t(' · Vent parallèle à l’axe| · Wind parallel to axis')
+ $('physics').textContent=!verts?'':'Re ≈ '+fmt(cfg.rho*cfg.speed*2*radius*cfg.unit*1e6/cfg.mu)+'  ·  '+t('Maille|Cell')+' ≈ '+fmt(64*radius*cfg.unit/.24/2**cfg.level,3)+' mm'
+ $('go').formNoValidate=!!busy;$('go').disabled=!busy&&(!verts||!aa.length)
+ $('go').textContent=busy?t('Arrêter la série active|Stop active run'):single?t('Lancer le calcul  →|Run simulation  →'):t('Lancer la série  →|Run sweep  →')
+ $('go').classList.toggle('cancel',!!busy)
+ $('busy').innerHTML=busy?'<small>'+t('Calcul actif|Running')+' · '+busy.slice(5)+'</small>'+(busy===data.name?'<progress max="'+(rr.length*d.steps)+'" value="'+rr.reduce((x,v)=>x+Math.min(v.n,d.steps),0)+'"></progress>':''):''
+ $('graphs').querySelector('h2').textContent=t('Courbes|Curves')+' · '+name
+ $('charts').innerHTML=!rr.length?'':colors.map((_,i)=>$('c'+'xyz'[i]).checked?graph(i):'').join('')
+ $('legend').textContent=!rr.length?t('Les courbes apparaîtront après le calcul.|Curves will appear after the simulation.'):(dirty?t('Série enregistrée · aperçu non calculé. |Saved run · preview not computed. '):'')+'● OpenFOAM 14'
+ $('summary').textContent=!rr.length?'—':[d.model,name,fmt(d.speed)+' m/s',fmt(d.rho)+' kg/m³',t('Repère |Frame ')+t({wind:'vent|wind',body:'pièce|body',world:'fixe|world'}[d.basis]),'Sx/y/z = '+[d.sx,d.sy,d.sz].map(x=>fmt(x,6)).join(' / ')+' m²',valid.length+'/'+rr.length+' '+t('terminés|completed')].join('  ·  ')
+ $('thead').innerHTML='<tr>'+heads().slice(0,12).map(v=>'<th>'+v+'</th>').join('')+'</tr>'
+ $('rows').innerHTML=rr.map((v,j)=>'<tr data-index="'+j+'" class="'+(!dirty&&j===idx?'selected':'')+'">'+row(v).slice(0,11).map((x,k)=>'<td>'+fmt(x,k===7?8:4)+'</td>').join('')+'<td class="'+v.state+'">'+t(states[v.state]||'—')+'</td></tr>').join('')
+ $('details').textContent=t('¹ Moyenne des 40 dernières itérations. Résidu maximal < 0,001 et dérive < 2 % entre deux fenêtres de 20 itérations. Ces critères ne valident pas le maillage.|¹ Last 40 iterations averaged. Maximum residual < 0.001 and drift < 2% between two 20-iteration windows. These checks do not validate grid independence.')
+ $('path').textContent=!rr.length?'':'ParaView   /home/aero/AeroCFD/'+data.name+'/'+(rr[idx]?.angle??rr[0].angle)+'/drone.foam'
+ $('csv').disabled=!valid.length
+ message(notice);refresh()
+}
+function heads(){return ['Angle (°)','Cx','Cy','Cz','Fx (N)','Fy (N)','Fz (N)',t('Cellules|Cells'),t('Itérations|Iterations'),t('Résidu|Residual'),t('Dérive %|Drift %'),t('État|Status')]}
+function row(v){return [v.angle,v.cx,v.cy,v.cz,v.fx,v.fy,v.fz,v.cells,v.n,v.res,v.drift==null?null:v.drift*100,t(states[v.state]||'—')]}
+$('csv').onclick=()=>{
+ let c=data.config,k=Object.keys(c),sep=lang==='fr'?';':','
+ let csv=[[...heads(),...k],...data.rows.map(v=>[...row(v),...k.map(i=>c[i])])].map(line=>line.map(v=>typeof v==='number'?(lang==='fr'?String(v).replace('.',','):v):'"'+String(v??'').replace(/^[=+@-]/,"'").replaceAll('"','""')+'"').join(sep)).join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Aero-'+data.name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+let names=[],version=0
+async function get(path,raw=false){
+ let r=await fetch(path);if(!r.ok)throw Error('offline')
+ return raw?r.arrayBuffer():r.json()
+}
+async function load(id){
+ let v=++version,info=await get('/list');names=info.names;base=info.default
+ id=id??info.active
+ if(!id){
+  cfg={...base};verts=bytes=field=null;radius=0;extent=[];busy=info.active;single=true
+  data={name:'',rows:[],config:cfg};sync();change();return
+ }
+ let [obj,raw]=await Promise.all([get('/data/'+id),get('/mesh/'+id,true)])
+ if(v!==version)return
+ parse(raw);data=obj;busy=obj.active;cfg={...obj.config};single=cfg.start===cfg.end;dirty=cut=false;idx=0;serial++;message('')
+ $('cy').checked=true;sync();render()
+}
+async function velocity(){
+ let n=++serial
+ if(dirty||!data.rows[idx]?.cx&&data.rows[idx]?.cx!==0){cut=false;render();return}
+ cut=true;field=null;render()
+ try{let b=await get('/slice/'+data.name+'/'+idx,true);if(n===serial){field=new Float32Array(b);refresh()}}catch{if(n===serial){cut=false;message('Coupe indisponible|Slice unavailable');render()}}
+}
+function choose(i){idx=i;if(cut)velocity();else render()}
+function change(){dirty=true;cut=false;idx=0;serial++;message('');render()}
+$('point').oninput=e=>choose(+e.target.value)
+$('panel').onclick=e=>{let hit=e.target.closest('[data-index]');if(!hit)return;if(dirty){message('Sélectionne la série dans l’historique pour revoir le modèle.|Reload the saved run from history to inspect it.');return}choose(+hit.dataset.index)}
+$('fields').oninput=e=>{
+ let id=e.target.id;if(!id||!e.target.value)return
+ cfg[id]=['axis','basis'].includes(id)?e.target.value:+e.target.value
+ change()
+}
+$('unit').onchange=e=>{let k=(+e.target.value/cfg.unit)**2;cfg.unit=+e.target.value;for(let i of 'xyz')cfg['s'+i]*=k;sync();change()}
+$('project').onclick=()=>{projected();sync();change()}
+$('one').onclick=()=>{single=true;change()};$('many').onclick=()=>{single=false;change()}
+$('reset').onclick=()=>load('')
+$('hist').onchange=e=>load(e.target.value)
+$('cut').onclick=velocity;$('solid').onclick=()=>{cut=false;serial++;render()}
+$('help').onclick=()=>$('guide').showModal()
+for(let i of ['cx','cy','cz'])$(i).onchange=render
+for(let l of ['fr','en'])$(l).onclick=()=>{lang=l;translate()}
+for(let id of ['studio','results'])$(id).onclick=()=>{document.body.classList.toggle('wide',id==='results');$('studio').classList.toggle('on',id==='studio');$('results').classList.toggle('on',id==='results');refresh()}
+$('empty').onclick=$('pick').onclick=()=>$('file').click()
+function demoMesh(){
+ const points=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+ const raw=new ArrayBuffer(684), view=new DataView(raw)
+ view.setUint32(80,12,true)
+ let i=0
+ for(const [a,b,c,d] of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]){
+  for(const tri of [[a,b,c],[a,c,d]]){
+   tri.forEach((v,j)=>points[v].forEach((x,k)=>view.setFloat32(96+50*i+12*j+4*k,50*x,true)))
+   i++
+  }
+ }
+ return raw
+}
+$('demo').onclick=async()=>{
+ $('unit').value='.001'
+ await upload(new File([demoMesh()],'cube.stl'))
+ if(cfg.model==='cube.stl'){cfg.level=3;cfg.steps=100;sync();change();message('Essai rapide · 100 itérations, résultats indicatifs.|Quick test · 100 iterations, indicative results.')}
+}
+async function upload(file){
+ if(!file)return
+ try{
+ if(file.size>50000000||!file.name.toLowerCase().endsWith('.stl'))throw Error()
+ parse(await file.arrayBuffer());cfg={...base,model:file.name.replace(/[^a-zA-Z0-9._ ()-]/g,'_').slice(0,80),unit:+$('unit').value,offset:0,axis:'pitch'}
+ data={name:'',config:cfg,rows:[]};single=true;projected();sync();change();$('home').click()
+ message('Surfaces estimées à 0°. Vérifie les unités et les surfaces avant de lancer.|Areas estimated at 0°. Check units and areas before running.')
+ }catch{message('STL invalide ou trop grand.|Invalid or oversized STL.')}
+}
+$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+window.ondragover=e=>{e.preventDefault();$('scene').classList.add('drop')}
+window.ondragleave=()=>$('scene').classList.remove('drop')
+window.ondrop=e=>{e.preventDefault();$('scene').classList.remove('drop');upload(e.dataTransfer.files[0])}
+$('settings').onsubmit=async e=>{
+ e.preventDefault();if(!verts&&!busy)return;$('go').disabled=true
+ try{
+ let config={...cfg,end:single?cfg.start:cfg.end}
+ let r=await fetch(busy?'/stop':'/run',{method:'POST',headers:{'X-Aero':key,'X-Config':JSON.stringify(config)},body:busy?null:bytes})
+ let id=await r.json()
+ if(!r.ok){message(({open:'STL ouvert ou non-manifold|Open or non-manifold STL',geometry:'Vérifie les triangles, la taille et les unités.|Check triangles, size and units.',busy:'Calcul en cours|Run in progress'})[id]||'Paramètres invalides. Vérifie les angles et les unités.|Invalid settings. Check angles and units.');return}
+ if(id===true)message('Arrêt demandé|Stopping');else await load(id)
+ }catch{message('Relance le service ou actualise la page.|Restart the service or refresh the page.')}finally{$('go').disabled=false}
+}
+translate();load().catch(()=>message('Service indisponible. Lance Lancer.cmd.|Service unavailable. Start Lancer.cmd.'))
+setInterval(async()=>{if(!data||!busy)return;try{if(!data.name){busy=(await get('/list')).active;render();return}let v=version,d=await get('/data/'+data.name);if(v===version){data=d;busy=d.active;render()}}catch{message('Service indisponible|Service unavailable')}},4000)
+</script></html>

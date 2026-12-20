@@ -1,0 +1,9 @@
+*.stl
+*.STL
+*.csv
+*.zip
+*.log
+.env*
+__pycache__/
+AeroCFD/
+.DS_Store
